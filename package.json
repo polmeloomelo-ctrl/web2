@@ -1,0 +1,26 @@
+{
+  "name": "web2",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/GYSJhgfo/Web2#readme",
+  "bugs": {
+    "url": "https://github.com/GYSJhgfo/Web2/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GYSJhgfo/Web2.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "postinstall": "npx playwright install chromium"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "playwright": "1.40.0"
+  }
+}

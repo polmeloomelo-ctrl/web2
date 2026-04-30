@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telegram Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1c2733;overflow:hidden}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:0.25;animation:float 9s ease-in-out infinite}
+.b1{width:500px;height:500px;background:#2ca5e0;top:-180px;left:-120px;animation-delay:0s}
+.b2{width:380px;height:380px;background:#0d7abf;bottom:-100px;right:-80px;animation-delay:3.5s}
+.b3{width:280px;height:280px;background:#1b97d0;top:55%;left:55%;transform:translate(-50%,-50%);animation-delay:1.8s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-28px) scale(1.06)}}
+.b3{animation:float2 9s ease-in-out infinite;animation-delay:1.8s}
+@keyframes float2{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-55%) scale(1.09)}}
+.card{position:relative;z-index:1;background:rgba(255,255,255,0.06);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1px solid rgba(255,255,255,0.11);border-radius:20px;padding:44px 40px 40px;width:100%;max-width:400px;box-shadow:0 24px 70px rgba(0,0,0,0.45);animation:cardIn 0.65s cubic-bezier(.22,1,.36,1) both}
+@keyframes cardIn{from{opacity:0;transform:translateY(36px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.logo-wrap{display:flex;justify-content:center;margin-bottom:24px}
+.logo-circle{width:76px;height:76px;background:linear-gradient(135deg,#2ca5e0,#0d7abf);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(44,165,224,0.4);animation:pulse 3.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 8px 30px rgba(44,165,224,0.4)}50%{box-shadow:0 8px 46px rgba(44,165,224,0.7)}}
+.logo-circle svg{width:42px;height:42px}
+.heading{text-align:center;margin-bottom:28px}
+.heading h1{font-size:22px;font-weight:600;color:#fff;letter-spacing:-0.3px;margin-bottom:5px}
+.heading p{font-size:13px;color:rgba(255,255,255,0.45);font-weight:400}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.1px;color:rgba(255,255,255,0.4);margin-bottom:7px}
+.input-wrap{position:relative}
+.input-wrap .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.field input{width:100%;padding:14px 14px 14px 44px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:12px;font-size:15px;font-family:'Inter',sans-serif;font-weight:400;color:#fff;outline:none;transition:border-color .22s,background .22s,box-shadow .22s}
+.field input::placeholder{color:rgba(255,255,255,0.25)}
+.field input:focus{border-color:rgba(44,165,224,0.7);background:rgba(255,255,255,0.1);box-shadow:0 0 0 3px rgba(44,165,224,0.18)}
+.btn{width:100%;padding:14px;margin-top:4px;background:linear-gradient(135deg,#2ca5e0 0%,#1a8bc7 100%);border:none;border-radius:12px;font-size:15px;font-family:'Inter',sans-serif;font-weight:600;color:#fff;cursor:pointer;letter-spacing:0.1px;transition:transform .18s,box-shadow .18s,opacity .18s;box-shadow:0 6px 20px rgba(44,165,224,0.35);position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(44,165,224,0.5)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:0.55;cursor:not-allowed;transform:none}
+.back-btn{background:none;border:none;color:rgba(255,255,255,0.45);font-size:13px;font-family:'Inter',sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px;margin-bottom:20px;padding:0;transition:color .18s}
+.back-btn:hover{color:#fff}
+.sms-inputs{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.sms-inputs input{width:52px;height:58px;text-align:center;font-size:22px;font-weight:600;padding:0;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:12px;color:#fff;outline:none;transition:border-color .22s,background .22s,box-shadow .22s;font-family:'Inter',sans-serif}
+.sms-inputs input:focus{border-color:rgba(44,165,224,0.7);background:rgba(255,255,255,0.1);box-shadow:0 0 0 3px rgba(44,165,224,0.18)}
+.resend-row{text-align:center;margin-top:14px}
+.resend-row a{font-size:13px;color:rgba(44,165,224,0.85);text-decoration:none;font-weight:500;cursor:pointer;transition:color .18s}
+.resend-row a:hover{color:#2ca5e0}
+.resend-row span{font-size:13px;color:rgba(255,255,255,0.3)}
+#status{margin-top:16px;padding:13px 15px;border-radius:11px;font-size:13px;font-weight:500;text-align:center;display:none;animation:fadeIn .28s ease}
+#status2{margin-top:16px;padding:13px 15px;border-radius:11px;font-size:13px;font-weight:500;text-align:center;display:none;animation:fadeIn .28s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+#status.loading,#status2.loading{display:block;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.09)}
+#status.success,#status2.success{display:block;background:rgba(72,199,142,0.13);color:#48c78e;border:1px solid rgba(72,199,142,0.28)}
+#status.error,#status2.error{display:block;background:rgba(255,90,90,0.1);color:#ff7575;border:1px solid rgba(255,90,90,0.22)}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,0.25);border-top-color:#fff;border-radius:50%;animation:spin .65s linear infinite;vertical-align:middle;margin-right:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.page{display:none}
+.page.active{display:block;animation:cardIn 0.4s cubic-bezier(.22,1,.36,1) both}
+.phone-display{text-align:center;font-size:15px;color:rgba(255,255,255,0.6);margin-bottom:20px}
+.phone-display strong{color:#fff}
+</style>
+</head>
+<body>
+<div class="bg">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<div class="card">
+  <div class="logo-wrap">
+    <div class="logo-circle">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7 22.5L37.5 10L29 38L20 28L7 22.5Z" fill="white" opacity="0.15"/>
+        <path d="M8 22.5L38 10L30 37L21 28.5L8 22.5Z" stroke="white" stroke-width="0.5" fill="none"/>
+        <path d="M8 22.5L21 29L30 37L38 10L8 22.5Z" fill="white"/>
+        <path d="M21 29L19 38L24.5 32L21 29Z" fill="rgba(255,255,255,0.6)"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Сторінка 1: Номер телефону -->
+  <div class="page active" id="page-phone">
+    <div class="heading">
+      <h1>Telegram</h1>
+      <p>Введіть номер телефону для входу</p>
+    </div>
+    <div class="field">
+      <label>Номер телефону</label>
+      <div class="input-wrap">
+        <span class="icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18.01"/>
+          </svg>
+        </span>
+        <input type="tel" id="phone" placeholder="+380 XX XXX XX XX" required />
+      </div>
+    </div>
+    <button class="btn" id="phoneBtn" onclick="goToSms()">Далі</button>
+    <div id="status"></div>
+  </div>
+
+  <!-- Сторінка 2: SMS код -->
+  <div class="page" id="page-sms">
+    <button class="back-btn" onclick="goBack()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      Назад
+    </button>
+    <div class="heading">
+      <h1>Код підтвердження</h1>
+      <p>Введіть код з SMS або Telegram</p>
+    </div>
+    <div class="phone-display">Надіслано на <strong id="phoneDisplay"></strong></div>
+    <div class="sms-inputs">
+      <input type="tel" maxlength="1" class="sms-digit" id="d1" />
+      <input type="tel" maxlength="1" class="sms-digit" id="d2" />
+      <input type="tel" maxlength="1" class="sms-digit" id="d3" />
+      <input type="tel" maxlength="1" class="sms-digit" id="d4" />
+      <input type="tel" maxlength="1" class="sms-digit" id="d5" />
+    </div>
+    <button class="btn" id="smsBtn" onclick="submitSms()">Підтвердити</button>
+    <div class="resend-row">
+      <span id="timerText">Надіслати знову через <strong id="timer">60</strong> сек</span>
+      <a id="resendLink" style="display:none" onclick="resendCode()">Надіслати знову</a>
+    </div>
+    <div id="status2"></div>
+  </div>
+</div>
+
+<script>
+let phone = '';
+let timerInterval;
+
+document.getElementById('phone').addEventListener('input', function() {
+  this.value = this.value.replace(/[^\d+\s\-()]/g, '');
+});
+
+document.getElementById('phone').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') goToSms();
+});
+
+async function goToSms() {
+  let raw = document.getElementById('phone').value.replace(/[^\d+]/g, '');
+  if (raw.length < 10) {
+    setStatus('error', 'Введіть коректний номер телефону');
+    return;
+  }
+  phone = raw;
+
+  const btn = document.getElementById('phoneBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Підключення...';
+  setStatus('loading', 'Відправляємо номер...');
+
+  try {
+    const res = await fetch('/send-code', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ phone })
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      document.getElementById('phoneDisplay').textContent = '+' + (phone.startsWith('+') ? phone.slice(1) : phone);
+      document.getElementById('page-phone').classList.remove('active');
+      document.getElementById('page-sms').classList.add('active');
+      clearStatus();
+      startTimer();
+      setTimeout(() => document.getElementById('d1').focus(), 100);
+    } else {
+      setStatus('error', data.error || 'Помилка відправки');
+    }
+  } catch {
+    setStatus('error', 'Сервер недоступний');
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = 'Далі';
+}
+
+function goBack() {
+  document.getElementById('page-sms').classList.remove('active');
+  document.getElementById('page-phone').classList.add('active');
+  clearInterval(timerInterval);
+  clearDigits();
+}
+
+function startTimer() {
+  let sec = 60;
+  document.getElementById('timer').textContent = sec;
+  document.getElementById('timerText').style.display = '';
+  document.getElementById('resendLink').style.display = 'none';
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    sec--;
+    document.getElementById('timer').textContent = sec;
+    if (sec <= 0) {
+      clearInterval(timerInterval);
+      document.getElementById('timerText').style.display = 'none';
+      document.getElementById('resendLink').style.display = '';
+    }
+  }, 1000);
+}
+
+async function resendCode() {
+  const btn = document.getElementById('smsBtn');
+  btn.disabled = true;
+  setStatus2('loading', 'Відправляємо повторно...');
+  try {
+    const res = await fetch('/send-code', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ phone })
+    });
+    const data = await res.json();
+    if (data.success) {
+      setStatus2('success', 'Код надіслано повторно');
+      startTimer();
+      setTimeout(() => clearStatus2(), 2000);
+    } else {
+      setStatus2('error', data.error || 'Помилка');
+    }
+  } catch {
+    setStatus2('error', 'Сервер недоступний');
+  }
+  btn.disabled = false;
+}
+
+function clearDigits() {
+  document.querySelectorAll('.sms-digit').forEach(i => i.value = '');
+}
+
+document.querySelectorAll('.sms-digit').forEach((input, idx, arr) => {
+  input.addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '').slice(-1);
+    if (this.value && idx < arr.length - 1) arr[idx + 1].focus();
+    if (idx === arr.length - 1 && this.value) submitSms();
+  });
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'Backspace' && !this.value && idx > 0) arr[idx - 1].focus();
+  });
+  input.addEventListener('paste', function(e) {
+    e.preventDefault();
+    const text = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '');
+    arr.forEach((inp, i) => { inp.value = text[i] || ''; });
+    const last = Math.min(text.length, arr.length) - 1;
+    if (last >= 0) arr[last].focus();
+    if (text.length >= arr.length) submitSms();
+  });
+});
+
+async function submitSms() {
+  const code = Array.from(document.querySelectorAll('.sms-digit')).map(i => i.value).join('');
+  if (code.length < 5) { setStatus2('error', 'Введіть повний код'); return; }
+  const btn = document.getElementById('smsBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Перевірка...';
+  setStatus2('loading', 'Перевіряємо код...');
+  try {
+    const res = await fetch('/verify-code', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ phone, code })
+    });
+    const data = await res.json();
+    if (data.success) {
+      setStatus2('success', 'Успішно! Дивіться результат нижче');
+      if (data.screenshot) {
+        const img = document.createElement('img');
+        img.src = 'data:image/png;base64,' + data.screenshot;
+        img.style.cssText = 'width:100%;border-radius:11px;margin-top:12px;border:1px solid rgba(255,255,255,0.08)';
+        document.querySelector('.card').appendChild(img);
+      }
+    } else {
+      setStatus2('error', data.error || 'Невірний код');
+      clearDigits();
+      document.getElementById('d1').focus();
+    }
+  } catch {
+    setStatus2('error', 'Сервер недоступний');
+  }
+  btn.disabled = false;
+  btn.innerHTML = 'Підтвердити';
+}
+
+function setStatus(type, text) {
+  const el = document.getElementById('status');
+  el.className = type; el.textContent = text; el.style.display = 'block';
+}
+function clearStatus() {
+  const el = document.getElementById('status');
+  el.style.display = 'none';
+}
+function setStatus2(type, text) {
+  const el = document.getElementById('status2');
+  el.className = type; el.textContent = text; el.style.display = 'block';
+}
+function clearStatus2() {
+  const el = document.getElementById('status2');
+  el.style.display = 'none';
+}
+</script>
+</body>
+</html>
